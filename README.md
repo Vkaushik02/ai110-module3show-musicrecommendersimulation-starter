@@ -29,6 +29,8 @@ Some prompts to answer:
 
 You can include a simple diagram or bullet list if helpful.
 
+My recommender is a content-based system, which means it never looks at other users and only compares each song's attributes to one listener's taste profile. Each `Song` is described by its genre, mood, energy, valence, and acousticness (tempo and danceability are in the data too, but I give them little weight because they mostly move with energy). The `UserProfile` stores the listener's favorite genre and mood along with target values for energy, valence, and acousticness. To score a song, the `Recommender` rewards closeness rather than size so a song near the user's target earns almost the full reward, and for genre and mood it adds a fixed bonus only when the song matches exactly. These pieces are combined in a weighted sum, with energy and mood weighted most heavily because they best capture what someone wants to hear right now, valence and acousticness in the middle, and genre lowest. The recommender scores every song this way, sorts them from highest to lowest, and returns the top k along with a short explanation of which features contributed most. The main limitations are that the catalog is very small and that energy, acousticness, tempo, and danceability are correlated, so they partly count the same signal more than once.
+
 ---
 
 ## Getting Started
@@ -68,15 +70,40 @@ You can add more tests in `tests/test_recommender.py`.
 
 ## Sample Recommendation Output
 
-Paste a sample of your recommender's output here as a text block so a reader can see what it produces:
-
-```
-# e.g.:
-# User profile: genre=indie, mood=chill, energy=low
-# Recommendations:
-#   1. ...
-#   2. ...
-#   3. ...
+========================================================
+                  TOP RECOMMENDATIONS                   
+========================================================
+Profile: genre=pop, mood=happy, energy=0.8
+--------------------------------------------------------
+#1  Sunrise City  by Neon Echo
+    Score: 3.96 / 5.00
+    Reasons:
+      +1.96 energy closeness
+      +1.50 mood match
+      +0.50 genre match
+--------------------------------------------------------
+#2  Rooftop Lights  by Indigo Parade
+    Score: 3.42 / 5.00
+    Reasons:
+      +1.92 energy closeness
+      +1.50 mood match
+--------------------------------------------------------
+#3  Gym Hero  by Max Pulse
+    Score: 2.24 / 5.00
+    Reasons:
+      +1.74 energy closeness
+      +0.50 genre match
+--------------------------------------------------------
+#4  Concrete Crown  by Kid Meridian
+    Score: 1.96 / 5.00
+    Reasons:
+      +1.96 energy closeness
+--------------------------------------------------------
+#5  Night Drive Loop  by Neon Echo
+    Score: 1.90 / 5.00
+    Reasons:
+      +1.90 energy closeness
+--------------------------------------------------------
 ```
 
 **Screenshot or video** *(optional)*: <!-- Insert a screenshot or demo video link here -->

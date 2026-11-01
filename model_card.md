@@ -21,16 +21,7 @@ Prompts:
 
 ## 3. How the Model Works  
 
-Explain your scoring approach in simple language.  
-
-Prompts:  
-
-- What features of each song are used (genre, energy, mood, etc.)  
-- What user preferences are considered  
-- How does the model turn those into a score  
-- What changes did you make from the starter logic  
-
-Avoid code here. Pretend you are explaining the idea to a friend who does not program.
+My recommender gives every song in the catalog a score based on how well it matches what the user likes, then returns the five highest scoring songs with a short explanation of why each was picked. The user tells it their favorite genre, favorite mood, target energy level, and whether they like acoustic music. Energy counts the most (up to 2 points), and it rewards songs close to the user's target rather than simply higher energy. A matching mood adds 1.5 points, acousticness adds up to 1 point depending on the user's preference, and a matching genre adds a small 0.5 points. Genre is weighted lightly because most genres appear only once in the catalog, so a big bonus would pin the same song to the top every time. Compared with the starter logic, which just returned the first songs in the list, this version personalizes the results and explains them.
 
 ---
 
