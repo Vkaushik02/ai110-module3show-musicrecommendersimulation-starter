@@ -104,6 +104,40 @@ Profile: genre=pop, mood=happy, energy=0.8
     Reasons:
       +1.90 energy closeness
 --------------------------------------------------------
+
+========================================================
+                  OUT-OF-RANGE ENERGY                   
+========================================================
+Profile: genre=edm, mood=euphoric, energy=1.8, likes_acoustic=None
+--------------------------------------------------------
+#1  Strobe Cathedral  by Pulse Theory
+    Score: 2.30 / 5.00
+    Reasons:
+      +0.30 energy closeness
+      +1.50 mood match
+      +0.50 genre match
+--------------------------------------------------------
+#2  Iron Requiem  by Black Cathedral
+    Score: 0.34 / 5.00
+    Reasons:
+      +0.34 energy closeness
+--------------------------------------------------------
+#3  Gym Hero  by Max Pulse
+    Score: 0.26 / 5.00
+    Reasons:
+      +0.26 energy closeness
+--------------------------------------------------------
+#4  Storm Runner  by Voltline
+    Score: 0.22 / 5.00
+    Reasons:
+      +0.22 energy closeness
+--------------------------------------------------------
+#5  Sunrise City  by Neon Echo
+    Score: 0.04 / 5.00
+    Reasons:
+      +0.04 energy closeness
+--------------------------------------------------------
+
 ```
 
 **Screenshot or video** *(optional)*: <!-- Insert a screenshot or demo video link here -->
@@ -112,25 +146,22 @@ Profile: genre=pop, mood=happy, energy=0.8
 
 ## Experiments You Tried
 
-Use this section to document the experiments you ran. For example:
+I ran three experiments. First, I tested three distinct profiles (High-Energy Pop, Chill Lofi and Deep Intense Rock), and each produced a clearly different top 5. Rock songs did appear for pop fans, and pop songs for rock fans, because energy closeness (up to 2.0 points) outweighs the 0.5 genre bonus. 
 
-- What happened when you changed the weight on genre from 2.0 to 0.5
-- What happened when you added tempo or valence to the score
-- How did your system behave for different types of users
+Second, I wrote seven adversarial profiles to try to trick the scoring, and they exposed several weaknesses. A mood no song has ("sad") was silently ignored. A contradictory acoustic preference was overridden by exact genre and mood matches. Matching is case-sensitive, so "Pop" and "Happy" earned no bonus. 
+
+Third, I doubled the energy weight from 2.0 to 4.0 as a sensitivity check. Only one of ten profiles changed, and that change was a swap between two nearly tied songs (2.01 vs 2.02) plus one new song at #5. The ranking is therefore stable with respect to the energy weight on this small catalog. The change did not make results more accurate
 
 ---
 
 ## Limitations and Risks
 
-Summarize some limitations of your recommender.
-
-Examples:
-
-- It only works on a tiny catalog
-- It does not understand lyrics or language
-- It might over favor one genre or mood
-
-You will go deeper on this in your model card.
+- It only works on a tiny catalog of 18 songs, so most genres and moods have just one example.
+- It does not understand lyrics, language, or artists, and it has no listening history.
+- It can over-favor mood and acousticness. Doubling the energy weight did not change any rankings, so the fixed bonuses decide most results.
+- It only matches exact words for genre and mood. "Pop" and "indie pop" count as completely different, and a mood the catalog doesn't have gets no bonus.
+- It does not handle bad input well. An empty profile scores every song 0, so it just returns the first five songs in the file.
+- Results can feel repetitive because nothing keeps the top 5 varied.
 
 ---
 

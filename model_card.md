@@ -1,21 +1,13 @@
 # 🎧 Model Card: Music Recommender Simulation
 
 ## 1. Model Name  
-
-Give your model a short, descriptive name.  
-Example: **VibeFinder 1.0**  
+Vibe Matcher
 
 ---
 
 ## 2. Intended Use  
 
-Describe what your recommender is designed to do and who it is for. 
-
-Prompts:  
-
-- What kind of recommendations does it generate  
-- What assumptions does it make about the user  
-- Is this for real users or classroom exploration  
+This recommender suggests 5 songs from a small catalog based on a user's favorite genre, favorite mood, target energy level, and whether they like acoustic music. It assumes the user can describe their taste with these four simple inputs. 
 
 ---
 
@@ -27,76 +19,38 @@ My recommender gives every song in the catalog a score based on how well it matc
 
 ## 4. Data  
 
-Describe the dataset the model uses.  
+The catalog has 18 songs in a CSV file, with 15 genres and 14 moods. Each song has details like energy, tempo, valence, danceability, and acousticness. I did not add or remove any songs. The catalog is very small, and most genres and moods appear only once, so many tastes are missing. There are also no lyrics, languages, artists the user likes, or listening history.
 
-Prompts:  
-
-- How many songs are in the catalog  
-- What genres or moods are represented  
-- Did you add or remove data  
-- Are there parts of musical taste missing in the dataset  
 
 ---
 
 ## 5. Strengths  
 
-Where does your system seem to work well  
+The system works well for users with clear tastes, like High-Energy Pop, Chill Lofi, and Deep Intense Rock. For these profiles, the top songs matched what I expected. For example, Chill Lofi returned Library Rain and Midnight Coding first. Scoring energy by closeness to the target, not higher is better also worked well. The short reasons shown with each song make the results easy to understand.
 
-Prompts:  
-
-- User types for which it gives reasonable results  
-- Any patterns you think your scoring captures correctly  
-- Cases where the recommendations matched your intuition  
 
 ---
 
 ## 6. Limitations and Bias 
 
-Where the system struggles or behaves unfairly. 
-
-Prompts:  
-
-- Features it does not consider  
-- Genres or moods that are underrepresented  
-- Cases where the system overfits to one preference  
-- Ways the scoring might unintentionally favor some users  
+One weakness I found when I doubled the energy weight from 2.0 to 4.0 is that the rankings barely changed. Across all 10 test profiles, only one ("Acoustic Metalhead") came back different: Storm Runner and Gym Hero swapped places (they were nearly tied at 2.02 and 2.01), and Sunrise City replaced Rooftop Lights at #5. For the other nine, the top 5 came back in exactly the same order and only the scores went up. For example, "Chill Lofi" still returned Library Rain, Midnight Coding, and Spacewalk Thoughts in that order, and "Sad but Hyper" still returned Gym Hero first. This suggests the results are driven by the fixed mood, genre, and acousticness bonuses, with energy mostly adding a similar amount to every song.
 
 ---
 
 ## 7. Evaluation  
 
-How you checked whether the recommender behaved as expected. 
-
-Prompts:  
-
-- Which user profiles you tested  
-- What you looked for in the recommendations  
-- What surprised you  
-- Any simple tests or comparisons you ran  
-
-No need for numeric metrics unless you created some.
+To check how the recommender behaved, I tested three realistic profiles: High-Energy Pop, Chill Lofi, and Deep Intense Rock. I also tested seven tricky profiles meant to break it, such as a user who wants a mood the catalog doesn't have, someone who wants acoustic music but also metal, capitalized genre and mood names, an unknown genre like k-pop, an energy value above the allowed range, and a completely empty profile. For each one I looked at whether the top 5 songs matched what I would expect, whether the reasons shown made sense, and whether the system handled strange input without crashing. The biggest surprise was that doubling the energy weight from 2.0 to 4.0 changed the order for only one of the ten profiles, and that was a swap between two nearly tied songs. For the rest, only the scores got bigger, which shows that the mood, genre, and acousticness bonuses are doing most of the work. I was also surprised that the empty profile gave every song a score of zero, so the recommendations were just the first five songs in the file. 
 
 ---
 
 ## 8. Future Work  
 
-Ideas for how you would improve the model next.  
+I would add more songs so each genre and mood has more than one example. I would also add more features, like tempo and valence, and let users pick more than one favorite genre or mood. To avoid the same kind of song repeating, I would add a rule that keeps the top 5 varied. I would also make the system give a clear message when the user's profile is empty or has a mood it doesn't know, instead of returning the first five songs in the file.
 
-Prompts:  
-
-- Additional features or preferences  
-- Better ways to explain recommendations  
-- Improving diversity among the top results  
-- Handling more complex user tastes  
 
 ---
 
 ## 9. Personal Reflection  
 
-A few sentences about your experience.  
+I learned that a recommender is really a set of choices about what to score and how much each thing counts. The most surprising result was that doubling the energy weight  barely changed any rankings, so the small bonuses mattered more than I expected. This made me realize that apps like Spotify make many hidden choices that shape what we hear. It also made me think about how a small or biased dataset can limit what people get to discover.
 
-Prompts:  
-
-- What you learned about recommender systems  
-- Something unexpected or interesting you discovered  
-- How this changed the way you think about music recommendation apps  

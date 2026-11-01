@@ -69,6 +69,10 @@ def load_songs(csv_path: str) -> List[Dict]:
     print(f"Loaded {len(songs)} songs from {csv_path}")
     return songs
 
+# Experiment: doubled energy weight (4.0) to test sensitivity; disabled, baseline restored
+# ENERGY_WEIGHT = 4.0
+ENERGY_WEIGHT = 2.0
+
 def score_song(user_prefs: Dict, song: Dict) -> Tuple[float, List[str]]:
     """
     Scores a single song against user preferences.
@@ -77,10 +81,10 @@ def score_song(user_prefs: Dict, song: Dict) -> Tuple[float, List[str]]:
     score = 0.0
     reasons: List[str] = []
 
-    # Energy: reward closeness to the target, not "higher is better" (max 2.0)
+    # Energy: reward closeness to the target, not "higher is better" (max ENERGY_WEIGHT)
     if "energy" in user_prefs:
         energy_sim = 1 - abs(song["energy"] - user_prefs["energy"])
-        points = 2.0 * energy_sim
+        points = ENERGY_WEIGHT * energy_sim
         score += points
         reasons.append(f"+{points:.2f} energy closeness")
 
